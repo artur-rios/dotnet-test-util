@@ -13,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<Heartbeat>();
+builder.Services.AddSingleton<IStartupFilter, EdgePortFilter>();
 
 // A configuration value read while the app is set up, before the host is built.
 var startupGreeting = builder.Configuration["Sut:Greeting"] ?? string.Empty;
@@ -125,7 +126,8 @@ app.MapGet("/configuration/startup", () => Results.Ok(startupGreeting));
 // GET /time — the time on the app's clock.
 app.MapGet("/time", (TimeProvider clock) => Results.Ok(clock.GetUtcNow().ToString("o", CultureInfo.InvariantCulture)));
 
-// GET /port — the local port the request arrived on.
+// GET /port — the local port the request arrived on. GET /edge-port answers the same from EdgePortFilter, a startup
+// filter of the app's own, ahead of this pipeline.
 app.MapGet("/port", (HttpContext context) => Results.Ok(context.Connection.LocalPort));
 
 // GET /limited — answers once a minute, and 429 after that.

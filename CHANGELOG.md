@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- `WebApiHostOptions.LocalPort` is seen by the API's own startup filters too. The host's filter was registered after
+  them, so middleware an API adds through an `IStartupFilter`, such as a branch answered only on a metrics port, saw
+  the test server's port 0; it is now registered first and wraps them.
+
 ## [6.1.1] - 2026-11-19
 
 ### Changed

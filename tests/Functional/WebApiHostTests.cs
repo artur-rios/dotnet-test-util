@@ -225,6 +225,16 @@ public sealed class WebApiHostTests : IDisposable
     }
 
     [Fact]
+    public async Task GivenALocalPort_WhenTheApisOwnStartupFilterReadsIt_ThenItSeesThatPort()
+    {
+        using var host = WebApiHost<Program>.Start(new WebApiHostOptions { LocalPort = 9464 });
+
+        var response = await host.Gateway.GetAsync<int>("/edge-port", Token);
+
+        Assert.Equal(9464, response.Body);
+    }
+
+    [Fact]
     public void GivenClientOptions_WhenTheHostCreatesClients_ThenTheyUseThem()
     {
         var baseAddress = new Uri("http://api.test/");
