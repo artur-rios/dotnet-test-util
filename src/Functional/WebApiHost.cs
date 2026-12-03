@@ -377,8 +377,10 @@ public class WebApiHost<TProgram> : IDisposable where TProgram : class
                 services.AddSingleton(clock);
             }
 
-            services.AddSingleton<IStartupFilter>(
-                new HostStartupFilter(options.LocalPort, CapturePipeline));
+            // First, so that it wraps the API's own startup filters: they run in the order they were registered,
+            // and a filter of the API's (a metrics port's branch, say) must already see the faked local port.
+            services.Insert(0, ServiceDescriptor.Singleton<IStartupFilter>(
+                new HostStartupFilter(options.LocalPort, CapturePipeline)));
 
             if (options.DisposeGlobalRateLimiter)
             {
