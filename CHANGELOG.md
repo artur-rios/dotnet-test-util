@@ -7,6 +7,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [6.1.3] - 2026-12-11
+
+### Changed
+
+- `ArturRios.Util` updated from 2.3.1 to 2.3.2, and `xunit.v3.assert` and `xunit.v3.extensibility.core` from 4.0.3 to
+  4.0.4.
+
+### Security
+
+- `ArturRios.Util.WebApi` updated from 6.0.2 to 6.0.3, which brings `ArturRios.Jwt` 1.5.1 and with it the patched
+  `Microsoft.Bcl.Cryptography` 10.0.16. Through 6.0.2 every project using this package resolved 10.0.2, which has a
+  high severity vulnerability (GHSA-jhxf-6qff-p2jg), and NuGet's audit reported `NU1903` for it.
+
 ## [6.1.2] - 2026-12-03
 
 ### Fixed
@@ -283,7 +296,8 @@ read-only bases), exactly as `EfRepository<T, TKey>` does.
 - In-memory `FakeRepository<T>` and `FakeScheduler`.
 - `WebApiTest<T>`, a base class for functional web API tests on an in-memory host, and `TestException`.
 
-[Unreleased]: https://github.com/artur-rios/dotnet-test-util/compare/6.1.2...HEAD
+[Unreleased]: https://github.com/artur-rios/dotnet-test-util/compare/6.1.3...HEAD
+[6.1.3]: https://github.com/artur-rios/dotnet-test-util/compare/6.1.2...6.1.3
 [6.1.2]: https://github.com/artur-rios/dotnet-test-util/compare/6.1.1...6.1.2
 [6.1.1]: https://github.com/artur-rios/dotnet-test-util/compare/6.1.0...6.1.1
 [6.1.0]: https://github.com/artur-rios/dotnet-test-util/compare/6.0.0...6.1.0
